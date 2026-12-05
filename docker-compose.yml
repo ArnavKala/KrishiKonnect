@@ -1,0 +1,68 @@
+# Default local development:
+#   Run backend + frontend directly (uses persistent H2 DB by default, zero DB setup needed).
+# With PostgreSQL in Docker:
+#   docker compose up -d postgres
+#   set SPRING_PROFILES_ACTIVE=postgres (with DB_PASSWORD in .env)
+# Full stack in Docker:
+#   docker compose --profile full up --build
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: majorproject-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-krishikonnect}
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-postgres} -d ${DB_NAME:-krishikonnect}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ai-service:
+    profiles: ["full"]
+    build: ./ai-service
+    container_name: majorproject-ai
+    restart: unless-stopped
+    environment:
+      QWEN_MODEL_NAME: ${QWEN_MODEL_NAME:-Qwen/Qwen3-1.7B}
+      QWEN_DEVICE: cpu
+      QWEN_DTYPE: ${QWEN_DTYPE:-float32}
+    ports:
+      - "8000:8000"
+    volumes:
+      - hf_cache:/models/huggingface
+
+  backend:
+    profiles: ["full"]
+    build: ./backend
+    container_name: majorproject-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-krishikonnect}
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      FASTAPI_URL: ${DOCKER_FASTAPI_URL:-http://ai-service:8000}
+      TESSERACT_PATH: tesseract
+      UPLOAD_DIR: /app/uploads
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8080:8080"
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  pgdata:
+  hf_cache:
+  uploads:

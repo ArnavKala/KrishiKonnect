@@ -1,0 +1,60 @@
+{
+  "farm": {
+    "village": "Amolapam",
+    "sub_district": "Balipara",
+    "district": "Sonitpur",
+    "state": "Assam",
+    "farm_size": { "value": 4.5, "unit": "bigha" },
+    "irrigation": "Rainfed",
+    "gps_raw": "Latitude: 26 69.579'N Longitude: 92 83.969'E",
+    "sample_number": "221",
+    "sample_date": "14.11.16"
+  },
+  "soil_test": {
+    "pH": { "value": 4.52, "unit": null, "rating": "Extremely acidic" },
+    "EC": { "value": 0.03, "unit": "dS/m", "rating": "Normal" },
+    "OC": { "value": 0.56, "unit": "%", "rating": "Medium" },
+    "N":  { "value": 195.99, "unit": "kg/ha", "rating": "Low" },
+    "P":  { "value": 25.85, "unit": "kg/ha", "rating": "Medium" },
+    "K":  { "value": 135.81, "unit": "kg/ha", "rating": "Low" },
+    "S":  { "value": 24.03, "unit": "ppm", "rating": "High" },
+    "Zn": { "value": 0.82, "unit": "ppm", "rating": "Medium" },
+    "B":  { "value": 0.90, "unit": "ppm", "rating": "High" },
+    "Fe": { "value": 92.8, "unit": "ppm", "rating": "High" },
+    "Mn": { "value": null, "unit": null, "rating": null },
+    "Cu": { "value": null, "unit": null, "rating": null }
+  },
+  "recommendations": {
+    "amendments": {
+      "organic_manure": { "value": 1300.0, "unit": "kg/bigha" },
+      "lime_gypsum": { "value": 65.5, "unit": "kg/bigha" }
+    },
+    "crops": [
+      {
+        "crop": "Winter Paddy(HYV)",
+        "reference_yield": "4.5-5.0",
+        "reference_yield_unit": "t/ha",
+        "fertilizer_unit": "kg/bigha",
+        "combination_1": [
+          { "fertilizer": "Urea", "amount": 22.5 },
+          { "fertilizer": "SSP", "amount": 17.0 },
+          { "fertilizer": "MOP", "amount": 11.25 },
+          { "fertilizer": "FYM", "amount": 1300.0 }
+        ]
+      },
+      {
+        "crop": "Rapeseed (HYV)",
+        "reference_yield": "1.0-1.2",
+        "reference_yield_unit": "t/ha",
+        "fertilizer_unit": "kg/bigha",
+        "combination_1": [
+          { "fertilizer": "Urea", "amount": 15.0 },
+          { "fertilizer": "SSP", "amount": 30.0 },
+          { "fertilizer": "MOP", "amount": 4.0 },
+          { "fertilizer": "Borax", "amount": null }
+        ]
+      }
+    ]
+  },
+  "qa": { "needs_review": false, "flags": [] }
+}

@@ -1,0 +1,1 @@
+# KrishiKonnect AI service package

@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SoilHealthCard",
+  "description": "Output of Stage 1 (OCR/VLM) and input to Stage 2 (advice model). Farmer name, Aadhaar and mobile are deliberately NOT part of the schema.",
+  "type": "object",
+  "required": ["farm", "soil_test", "recommendations", "qa"],
+  "properties": {
+    "farm": {
+      "type": "object",
+      "properties": {
+        "village": { "type": ["string", "null"] },
+        "sub_district": { "type": ["string", "null"] },
+        "district": { "type": ["string", "null"] },
+        "state": { "type": ["string", "null"], "description": "Often not printed on the card; fill from issuing authority or user input" },
+        "farm_size": {
+          "type": ["object", "null"],
+          "properties": {
+            "value": { "type": "number" },
+            "unit": { "type": "string", "description": "bigha, acre, ha ..." }
+          }
+        },
+        "irrigation": { "type": ["string", "null"], "description": "Rainfed | Irrigated" },
+        "gps_raw": { "type": ["string", "null"] },
+        "sample_number": { "type": ["string", "null"] },
+        "sample_date": { "type": ["string", "null"] }
+      }
+    },
+    "soil_test": {
+      "type": "object",
+      "description": "Value = number or null when the card shows '-'. Rating is copied from the card, not recomputed.",
+      "required": ["pH", "EC", "OC", "N", "P", "K"],
+      "properties": {
+        "pH": { "$ref": "#/definitions/param" },
+        "EC": { "$ref": "#/definitions/param" },
+        "OC": { "$ref": "#/definitions/param" },
+        "N":  { "$ref": "#/definitions/param" },
+        "P":  { "$ref": "#/definitions/param" },
+        "K":  { "$ref": "#/definitions/param" },
+        "S":  { "$ref": "#/definitions/param" },
+        "Zn": { "$ref": "#/definitions/param" },
+        "B":  { "$ref": "#/definitions/param" },
+        "Fe": { "$ref": "#/definitions/param" },
+        "Mn": { "$ref": "#/definitions/param" },
+        "Cu": { "$ref": "#/definitions/param" }
+      }
+    },
+    "recommendations": {
+      "type": "object",
+      "properties": {
+        "amendments": {
+          "type": "object",
+          "properties": {
+            "organic_manure": { "$ref": "#/definitions/amount" },
+            "lime_gypsum": { "$ref": "#/definitions/amount" }
+          }
+        },
+        "crops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "crop": { "type": ["string", "null"] },
+              "reference_yield": { "type": ["string", "null"], "examples": ["4.5-5.0"] },
+              "reference_yield_unit": { "type": "string", "default": "t/ha" },
+              "fertilizer_unit": { "type": ["string", "null"], "examples": ["kg/bigha"] },
+              "combination_1": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["fertilizer", "amount"],
+                  "properties": {
+                    "fertilizer": { "type": "string" },
+                    "amount": { "type": ["number", "null"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "qa": {
+      "type": "object",
+      "required": ["needs_review", "flags"],
+      "properties": {
+        "needs_review": { "type": "boolean" },
+        "flags": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "definitions": {
+    "param": {
+      "type": "object",
+      "properties": {
+        "value": { "type": ["number", "null"] },
+        "unit": { "type": ["string", "null"] },
+        "rating": { "type": ["string", "null"] }
+      }
+    },
+    "amount": {
+      "type": ["object", "null"],
+      "properties": {
+        "value": { "type": "number" },
+        "unit": { "type": "string" }
+      }
+    }
+  }
+}

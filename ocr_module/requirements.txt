@@ -1,0 +1,4 @@
+# Use Python 3.12 (3.13 gave install problems with paddlepaddle). CPU version is enough for OCR.
+paddlepaddle
+paddleocr
+opencv-python
